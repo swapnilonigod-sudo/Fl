@@ -1,4 +1,4 @@
-
+5
 name: Build APK
 
 on:
@@ -91,3 +91,9 @@ jobs:
           name: forge-ai-studio-debug-apk
           path: ${{ steps.apk.outputs.apk_path }}
           if-no-files-found: error
+      - name: Find Gradle Wrapper
+  id: project
+  shell: bash
+  run: |
+    set -e
+    WRAPPER=$(find . -type f -name gradlew -not -path '*/.git/*' | head -n 1)
